@@ -58,9 +58,13 @@
   --text-3xl: 1.875rem;  /* Display (30 px) */
 
   /* Formas */
-  --radio: 12px;
-  --radio-sm: 8px;
-  --sombra: 0 1px 2px rgb(31 36 48 / 0.06), 0 4px 12px rgb(31 36 48 / 0.04);
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Sombras de elevación (sesión 7): varias capas suaves, nada de negro duro */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
 /* Orden de las capas: lo que va después gana, aunque sea menos específico.
@@ -85,10 +89,13 @@
     list-style: none;
   }
 
-  :where(img) {
-    display: block;
+  /* Medios elásticos (sesión 7): nunca más anchos que su contenedor */
+  img,
+  picture,
+  svg {
     max-width: 100%;
     height: auto;
+    display: block;
   }
 
   /* Los botones recuperan la letra del navegador y no la de los
@@ -153,7 +160,7 @@ a:hover {
   padding: 0.5rem 1rem;
   background-color: var(--brand);
   color: #fff;
-  border-radius: var(--radio-sm);
+  border-radius: var(--radius-md);
 }
 
 .saltar:focus {
@@ -262,8 +269,6 @@ main > h1 {
   display: flex;
   gap: 1rem;
   padding: 0.875rem;
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
 }
 
 .libro + .libro {
@@ -271,10 +276,14 @@ main > h1 {
 }
 
 .libro__portada {
-  flex: none;
-  width: 88px;
-  border-radius: var(--radio-sm);
-  box-shadow: var(--sombra);
+  /* 88 px fijos en la fila: flex-basis manda sobre el width: 100% de
+     .card-cover, así la portada no se estira a toda la tarjeta */
+  flex: 0 0 5.5rem;
+  /* sin esto, una imagen más ancha no encoge: el mínimo de un hijo flex
+     es su ancho real */
+  min-width: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .libro__datos {
@@ -349,13 +358,13 @@ main > h1 {
   padding: 0.875rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radio);
+  border-radius: var(--radius-lg);
 }
 
 .linea__portada {
   grid-row: span 2;
   width: 64px;
-  border-radius: var(--radio-sm);
+  border-radius: var(--radius-md);
 }
 
 .linea__titulo {
@@ -414,7 +423,7 @@ main > h1 {
   padding: 1rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radio);
+  border-radius: var(--radius-lg);
 }
 
 .resumen > h2 {
@@ -491,12 +500,17 @@ h2 + .card {
    puede ajustar sin subir la especificidad */
 @layer components {
   .badge {
-    padding: 0.125rem 0.5rem;
+    /* inline-block + padding: la píldora no recorta las letras y el margin
+       vertical la separa del título y del autor */
+    display: inline-block;
+    margin-block: 0.25rem;
+    padding: 0.125rem 0.625rem;
     font-size: var(--text-xs);
     font-weight: 600;
-    color: var(--brand-hover);
-    background-color: var(--color-primary-50);
-    border-radius: 999px;
+    color: var(--color-primary-900);
+    /* Sesión 7: degradado en vez de color plano (contraste > 4.5:1) */
+    background-image: linear-gradient(135deg, var(--color-primary-100), var(--color-primary-200));
+    border-radius: 9999px;
   }
 
   /* Si no tiene texto, no se muestra */
@@ -507,7 +521,9 @@ h2 + .card {
   /* Badge especial con el color en oklch() */
   .badge--acento {
     color: var(--text-main);
-    background-color: var(--color-accent-oklch);
+    /* el degradado va encima del background-color, así que el acento
+       también tiene que ser un background-image */
+    background-image: linear-gradient(135deg, var(--color-accent-oklch), oklch(0.72 0.16 50));
   }
 }
 
@@ -516,9 +532,33 @@ article:has(.badge:not(:empty)) {
   border-color: var(--brand);
 }
 
-/* Botones de solo icono (los que llevan aria-label) */
+/* Botones de solo icono (los que llevan aria-label).
+   Sesión 7: sin fondo ni borde del navegador, y el icono SVG coge el color
+   del botón con currentColor. */
 button[aria-label] {
+  padding: 0.5rem;
+  color: var(--text-main);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
   cursor: pointer;
+
+  &:hover {
+    color: var(--brand);
+    background-color: var(--color-primary-50);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+/* Los [-] [+] de la cesta también llevan aria-label: recuperan su azul y
+   su forma redonda (0,2,1 gana a button[aria-label], 0,1,1) */
+.cantidad button[aria-label] {
+  color: var(--brand);
+  border-radius: 50%;
 }
 
 /* En la consola: $$('article:has(.badge:not(:empty))') devuelve 2 elementos
@@ -615,3 +655,42 @@ nav {
    Sans (títulos), con preconnect y display=swap.
    Ningún font-size va en px: todo sale de la escala --text-* en rem.
    main tiene min-height: 100dvh y .intro max-width: 65ch. */
+
+/* ==========================================================================
+   Sesión 7 · Fondos, bordes, sombras e imágenes
+   ========================================================================== */
+
+/* Iconos SVG en línea: el color sale de currentColor */
+.icon {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
+}
+
+.card {
+  border-radius: var(--radius-lg);
+  /* lo de dentro respeta las esquinas redondeadas */
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Portada: siempre 2:3 aunque la imagen tenga otra proporción.
+     cover recorta lo que sobra sin deformar y center top guarda el título
+     de la portada. El gris se ve mientras carga. */
+  & .card-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    object-position: center top;
+    background-color: var(--color-neutral-100);
+  }
+
+  & .boton--primario {
+    border-radius: var(--radius-md);
+  }
+}
