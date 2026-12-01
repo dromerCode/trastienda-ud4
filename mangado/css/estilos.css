@@ -2,8 +2,18 @@
    MangaDō · proyecto personal (Home)
    Sesión 4: tokens del Figma en :root, oklch() y anidamiento nativo.
    Sesión 5: fuentes, escala tipográfica en rem, 65ch y 100dvh.
+   Sesión 6: modelo de caja (border-box, contenedor de 393 px, .card y botón
+   de 44 px de alto).
    Mobile-first a 393 px. Los px solo quedan en bordes, sombras y radios.
    ========================================================================== */
+
+/* Reset universal (sesión 6): width y height incluyen padding y borde, así
+   width: 100% + padding no se sale de la pantalla del móvil */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 :root {
   /* --- TOKENS PRIMARIOS (Figma: primary) --- */
@@ -42,7 +52,7 @@
 
   /* --- VARIABLES SEMÁNTICAS --- */
   --bg-page:       var(--color-neutral-50);
-  --bg-card:       #ffffff;
+  --bg-surface:       #ffffff;
   --text-main:     var(--color-neutral-900);
   --text-muted:    var(--color-neutral-500);
   --border-subtle: var(--color-neutral-200);
@@ -68,12 +78,6 @@
 }
 
 /* Reset mínimo ------------------------------------------------------------ */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
 :where(body, h1, h2, h3, p, ul) {
   margin: 0;
 }
@@ -95,14 +99,22 @@ body {
   font-weight: 400;
   line-height: 1.5; /* sin unidad: cada hijo lo multiplica por su tamaño */
   color: var(--color-neutral-900);
-  background-color: var(--bg-page);
+  /* un tono más oscuro que .app: en pantallas grandes se ve la columna */
+  background-color: var(--color-neutral-100);
 }
 
 /* Contenedor de la app: ocupa la pantalla del móvil sin que las barras del
-   navegador tapen nada (100vh fallaba en móviles) */
+   navegador tapen nada (100vh fallaba en móviles).
+   Sesión 6: como mucho 393 px (el frame del Figma), centrado con
+   margin-inline: auto y 16 px a los lados (márgenes de la rejilla móvil).
+   max-width y no width: en un móvil de 360 px se encoge y no desborda. */
 .app {
+  max-width: 393px;
   min-height: 100dvh;
-  padding-bottom: 4.5rem; /* hueco para la barra inferior */
+  margin-inline: auto;
+  padding-inline: 1rem;
+  padding-block-end: 4.5rem; /* hueco para la barra inferior */
+  background-color: var(--bg-page);
 }
 
 h1,
@@ -160,8 +172,11 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  /* margen negativo: la cabecera llega a los bordes de .app aunque esta
+     tenga 16 px de padding, y el padding devuelve el texto a su sitio */
+  margin-inline: -1rem;
   padding: 0.75rem 1rem;
-  background-color: var(--bg-card);
+  background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
 
   .logo {
@@ -207,7 +222,8 @@ h3 {
 
 /* Secciones --------------------------------------------------------------- */
 .seccion {
-  padding: 1.25rem 1rem 0;
+  /* el relleno lateral ya lo pone .app */
+  padding-block-start: 1.25rem;
 
   > h2 {
     margin-bottom: 0.75rem;
@@ -291,14 +307,15 @@ h3 {
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 0 1rem;
-  padding: 0.75rem;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  /* Sesión 6: las cuatro capas de la caja */
+  padding: 1rem;                                /* padding: 16 px */
+  border: 1px solid var(--color-neutral-200);   /* border: neutro suave */
+  margin-block-end: 1rem;                       /* margin: separa tarjetas */
+  background-color: var(--bg-surface);
   border-radius: var(--radius-lg);
-
-  & + .card {
-    margin-top: 0.75rem;
-  }
+  /* Con border-box el ancho total es el de la sección (361 px), padding y
+     borde incluidos. Entre dos tarjetas solo hay 16 px: el margin-block-end
+     de la primera y el 0 de la segunda colapsan y se queda el mayor. */
 
   &:hover {
     border-color: var(--brand);
@@ -332,7 +349,9 @@ h3 {
 
   .card__favorito {
     align-self: start;
-    padding: 0.25rem;
+    /* 24 px de icono + 10 px por lado = 44 px de área táctil */
+    padding: 0.625rem;
+    margin: -0.625rem; /* el área crece pero el icono no se mueve */
     color: var(--text-muted);
     background: none;
     border: 0;
@@ -343,12 +362,18 @@ h3 {
     }
   }
 
+  /* Botón de compra: inline-block para que respete padding y alto en los 4
+     lados. 14 px x 1.5 de línea = 21 px + 12 px arriba y abajo = 45 px,
+     por encima de los 44 px mínimos para el dedo. */
   .card__boton {
+    display: inline-block;
     grid-column: 3;
     align-self: end;
-    padding: 0.5em 1em; /* em: si cambia el tamaño, el relleno le sigue */
+    min-block-size: 2.75rem;
+    padding: 0.75rem 1.25rem;
     font: inherit;
     font-size: var(--text-sm);
+    line-height: 1.5;
     color: #fff;
     background-color: var(--brand);
     border: 0;
@@ -366,7 +391,10 @@ nav {
   position: fixed;
   inset-inline: 0;
   bottom: 0;
-  background-color: var(--bg-card);
+  /* mismo ancho que .app: fixed + inset-inline: 0 + margin auto la centra */
+  max-width: 393px;
+  margin-inline: auto;
+  background-color: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
 
   ul {
