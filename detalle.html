@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="El silencio de la ciudad blanca, de Eva García Sáenz de Urturi: sinopsis, precio y ficha técnica en La Trastienda.">
+  <title>El silencio de la ciudad blanca · La Trastienda</title>
+  <!-- Fuentes: preconnect para adelantar la conexión y display=swap para no dejar el texto invisible -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- Cabecera de la ficha: solo volver atrás, sin barra inferior (Figma) -->
+  <header class="cabecera cabecera--cesta">
+    <a class="boton-icono" href="index.html" aria-label="Volver al inicio">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M11 6l-6 6 6 6"/>
+      </svg>
+    </a>
+    <p class="cabecera__titulo">Detalle del libro</p>
+  </header>
+
+  <main id="contenido" class="book-detail">
+    <!-- Portada con el badge encima: el div es la referencia del absolute -->
+    <div class="book-cover-wrap">
+      <img class="card-cover" src="img/portada-el-silencio-de-la-ciudad-blanca.svg" alt="Portada de El silencio de la ciudad blanca" width="200" height="300">
+      <span class="badge badge--featured">Más vendido</span>
+    </div>
+
+    <h1>El silencio de la ciudad blanca</h1>
+    <p class="book-author">Eva García Sáenz de Urturi</p>
+    <ul class="book-meta">
+      <li>Novela negra</li>
+      <li>Trilogía de la Ciudad Blanca 1</li>
+      <li>Tapa blanda</li>
+    </ul>
+
+    <p class="book-price">20,90 €</p>
+
+    <!-- Abre el modal de esta misma página (un botón solo abre un dialog
+         que esté en su propia página) -->
+    <button class="boton btn-primary boton--bloque" type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+
+    <section class="book-synopsis" aria-labelledby="sinopsis">
+      <h2 id="sinopsis">Sinopsis</h2>
+      <p>Vitoria, veinte años después de unos crímenes que conmocionaron la ciudad. El hombre condenado por ellos está a punto de salir de la cárcel cuando aparecen dos nuevos cuerpos en la Catedral Vieja, colocados con el mismo ritual que entonces.</p>
+      <p>El inspector Unai López de Ayala, al que todos llaman Kraken, tendrá que adelantarse al asesino antes de que vuelva a actuar, mientras la investigación le obliga a mirar hacia la historia de la ciudad y hacia su propio pasado.</p>
+    </section>
+
+    <section aria-labelledby="ficha">
+      <h2 id="ficha">Ficha técnica</h2>
+      <ul class="book-specs">
+        <li>ISBN: 978-84-0000-001-6</li>
+        <li>Páginas: 480</li>
+        <li>Editorial: Planeta</li>
+        <li>Encuadernación: tapa blanda con solapas</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Modal de confirmación: lo abren los botones «Añadir a la cesta» con
+       commandfor + command="show-modal", y el form method="dialog" lo cierra -->
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+    <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+    <a class="boton boton--primario" href="carrito.html">Ir a la cesta</a>
+    <form method="dialog">
+      <button class="boton boton--secundario" type="submit">Seguir comprando</button>
+    </form>
+  </dialog>
+</body>
+</html>
