@@ -26,7 +26,7 @@
           <path d="m20 20-4-4"/>
         </svg>
       </button>
-      <button class="boton-icono" type="button" aria-label="Abrir menú">
+      <button class="boton-icono" type="button" popovertarget="menu-drawer" aria-label="Abrir menú">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
@@ -89,7 +89,7 @@
           <span class="badge">Más vendido</span>
           <p class="card-author">Eva García Sáenz de Urturi</p>
           <p class="card-price">20,90 €</p>
-          <button class="boton boton--primario" type="button">Añadir a la cesta</button>
+          <button class="boton boton--primario" type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
         </div>
       </article>
 
@@ -99,7 +99,7 @@
           <h3 class="card-title"><a href="detalle.html">Los ritos del agua</a></h3>
           <p class="card-author">Eva García Sáenz de Urturi</p>
           <p class="card-price">20,90 €</p>
-          <button class="boton boton--primario" type="button">Añadir a la cesta</button>
+          <button class="boton boton--primario" type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
         </div>
       </article>
 
@@ -110,7 +110,7 @@
           <span class="badge"></span>
           <p class="card-author">Juan Gómez-Jurado</p>
           <p class="card-price">21,90 €</p>
-          <button class="boton boton--primario" type="button">Añadir a la cesta</button>
+          <button class="boton boton--primario" type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
         </div>
       </article>
     </section>
@@ -124,5 +124,32 @@
       <li><a class="barra__enlace" href="perfil.html">Perfil</a></li>
     </ul>
   </nav>
+
+  <!-- Menú lateral: popover, el navegador lo abre y cierra sin JS -->
+  <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
+    <button class="boton-icono drawer__cerrar" type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </svg>
+    </button>
+    <p class="drawer__marca">La Trastienda</p>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="explorar.html">Explorar</a></li>
+      <li><a href="carrito.html">Cesta</a></li>
+      <li><a href="perfil.html">Perfil</a></li>
+    </ul>
+  </aside>
+
+  <!-- Modal de confirmación: lo abren los botones «Añadir a la cesta» con
+       commandfor + command="show-modal", y el form method="dialog" lo cierra -->
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+    <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+    <a class="boton boton--primario" href="carrito.html">Ir a la cesta</a>
+    <form method="dialog">
+      <button class="boton boton--secundario" type="submit">Seguir comprando</button>
+    </form>
+  </dialog>
 </body>
 </html>
