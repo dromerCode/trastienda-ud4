@@ -2,8 +2,9 @@
    La Trastienda · UD4 · Bloque 4.1
    Hoja de estilos común a todas las pantallas.
    Mobile-first: todo está pensado para 393 px de ancho.
-   La maquetación avanzada (posición fija, flex, grid, adaptativo) llega en
-   los bloques 4.2, 4.3 y 4.4; aquí solo hay fundamentos.
+   Sin flex ni grid (llegan en el bloque 4.3) y sin capas: todo fluye en
+   vertical y lo que va al lado se coloca con inline-block o con
+   position: absolute.
    ========================================================================== */
 
 /* 1. Variables ------------------------------------------------------------
@@ -74,73 +75,69 @@
   --bg-backdrop: rgb(15 23 42 / 0.55);
 }
 
-/* Orden de las capas: lo que va después gana, aunque sea menos específico.
-   Lo que está fuera de cualquier capa (el resto del archivo) gana a todas. */
-@layer base, components, utilities;
+/* 2. Reset mínimo ------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-@layer base {
-  /* 2. Reset mínimo ------------------------------------------------------- */
-  /* :where() tiene especificidad 0, así cualquier regla lo puede pisar */
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
 
-  :where(body, h1, h2, h3, p, ul, dl, dd, figure) {
-    margin: 0;
-  }
+ul {
+  padding: 0;
+  list-style: none;
+}
 
-  :where(ul) {
-    padding: 0;
-    list-style: none;
-  }
+/* Medios elásticos (sesión 7): nunca más anchos que su contenedor */
+img,
+picture,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
 
-  /* Medios elásticos (sesión 7): nunca más anchos que su contenedor */
-  img,
-  picture,
-  svg {
-    max-width: 100%;
-    height: auto;
-    display: block;
-  }
+/* 3. Tipografía y color base -------------------------------------------- */
+/* color y font-* se heredan: con ponerlas en body llegan a todo */
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+}
 
-  /* Los botones recuperan la letra del navegador y no la de los
-     títulos. Como está en la capa base, .boton-icono (sin capa) le gana y
-     mantiene su font-size aunque button[aria-label] sea más específico. */
-  button[aria-label] {
-    font: revert;
-  }
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
 
-  /* 3. Tipografía y color base -------------------------------------------- */
-  /* color y font-* se heredan: con ponerlas en body llegan a todo */
-  body {
-    font-family: var(--font-body);
-    font-size: var(--text-base);
-    line-height: 1.5;
-    color: var(--text-main);
-    background-color: var(--bg-page);
-  }
+h1 {
+  font-size: var(--text-2xl);
+}
 
-  :where(h1, h2, h3) {
-    font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
+h2 {
+  font-size: var(--text-xl);
+}
 
-  h1 {
-    font-size: var(--text-2xl);
-  }
-
-  h2 {
-    font-size: var(--text-xl);
-  }
-
-  h3 {
-    font-size: var(--text-lg);
-  }
+h3 {
+  font-size: var(--text-lg);
 }
 
 /* 4. Enlaces ------------------------------------------------------------- */
@@ -174,18 +171,16 @@ a:hover {
 }
 
 /* Contenido solo para lectores de pantalla */
-@layer utilities {
-  .visualmente-oculto {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Foco siempre visible: requisito de accesibilidad */
@@ -195,11 +190,9 @@ a:hover {
 }
 
 /* 6. Cabecera ------------------------------------------------------------ */
+/* Sin flex: la marca va en el flujo y los botones se colocan con absolute
+   a la derecha (header es sticky, así que es su referencia) */
 .cabecera {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
   padding: 0.875rem 1rem;
   color: var(--text-main);
   background-color: var(--bg-surface);
@@ -209,6 +202,8 @@ a:hover {
 /* El logo es un enlace: con inherit coge el color del header y no el azul
    de "a". .cabecera__marca (0,0,1,0) gana a a (0,0,0,1). */
 .cabecera__marca {
+  display: inline-block;
+  line-height: 2.75rem; /* mismo alto que los botones: 44 px */
   font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: 700;
@@ -222,17 +217,22 @@ a:hover {
 }
 
 .cabecera__acciones {
-  display: flex;
-  gap: 0.25rem;
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 1rem;
+  translate: 0 -50%; /* centrado vertical: sube la mitad de su alto */
+
+  /* top: si no, se alinean a la línea base del texto y la caja crece */
+  & .boton-icono {
+    vertical-align: top;
+  }
 }
 
-/* Cabecera de la pantalla Carrito: vuelve a alinear el título a la izquierda */
-.cabecera--cesta {
-  justify-content: flex-start;
-  gap: 0.5rem;
-}
-
+/* Cabecera de Carrito y Detalle: volver + título en la misma línea */
 .cabecera__titulo {
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-start: 0.5rem;
   font-size: var(--text-xl);
   font-family: var(--font-body);
 }
@@ -270,33 +270,27 @@ main > h1 {
   margin-block-end: 0.75rem;
 }
 
-/* Tarjeta de libro: portada + datos */
+/* Tarjeta de libro: portada + datos.
+   Sin flex: la portada va con absolute a la izquierda (la tarjeta es
+   relative) y el padding izquierdo le deja su hueco al texto. */
 .libro {
-  display: flex;
-  gap: 1rem;
+  min-block-size: calc(8.25rem + 1.75rem + 4px); /* portada + padding + borde */
   padding: 0.875rem;
+  padding-inline-start: calc(0.875rem + 5.5rem + 1rem);
 }
 
 .libro + .libro {
   margin-block-start: 0.75rem;
 }
 
-.libro__portada {
-  /* 88 px fijos en la fila: flex-basis manda sobre el width: 100% de
-     .card-cover, así la portada no se estira a toda la tarjeta */
-  flex: 0 0 5.5rem;
-  /* sin esto, una imagen más ancha no encoge: el mínimo de un hijo flex
-     es su ancho real */
-  min-width: 0;
+/* .libro .libro__portada (0,2,0) gana al width: 100% de .card-cover */
+.libro .libro__portada {
+  position: absolute;
+  inset-block-start: 0.875rem;
+  inset-inline-start: 0.875rem;
+  width: 5.5rem;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-}
-
-.libro__datos {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  align-items: flex-start;
 }
 
 
@@ -329,13 +323,13 @@ main > h1 {
 
 /* Botón de solo icono: cuadrado y con área táctil suficiente */
 .boton-icono {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
+  display: inline-block;
+  vertical-align: middle;
+  width: 2.75rem;
+  height: 2.75rem;
   font-size: var(--text-xl);
-  line-height: 1;
+  line-height: 2.75rem; /* el ← del enlace queda centrado en los 44 px */
+  text-align: center;
   color: var(--text-main);
   text-decoration: none;
   background-color: transparent;
@@ -351,25 +345,26 @@ main > h1 {
 }
 
 /* 9. Cesta --------------------------------------------------------------- */
-.cesta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+.cesta > li + li {
+  margin-block-start: 0.75rem;
 }
 
+/* como .libro: portada con absolute y su hueco con padding */
 .linea {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.75rem;
+  position: relative;
+  min-block-size: calc(6rem + 1.75rem + 2px);
   padding: 0.875rem;
+  padding-inline-start: calc(0.875rem + 4rem + 0.75rem);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
 }
 
 .linea__portada {
-  grid-row: span 2;
-  width: 64px;
+  position: absolute;
+  inset-block-start: 0.875rem;
+  inset-inline-start: 0.875rem;
+  width: 4rem;
   border-radius: var(--radius-md);
 }
 
@@ -382,25 +377,27 @@ main > h1 {
   color: var(--text-muted);
 }
 
+/* precio abajo a la derecha */
 .linea__precio {
-  align-self: end;
-  justify-self: end;
+  position: absolute;
+  inset-block-end: 0.875rem;
+  inset-inline-end: 0.875rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .cantidad {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
+  display: inline-block;
   margin-block-start: 0.5rem;
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
 }
 
+/* 44 px de área táctil */
 .cantidad__boton {
-  width: 36px;
-  height: 36px;
+  vertical-align: middle;
+  width: 2.75rem;
+  height: 2.75rem;
   font-family: inherit;
   font-size: var(--text-base);
   line-height: 1;
@@ -416,6 +413,8 @@ main > h1 {
 }
 
 .cantidad__valor {
+  display: inline-block;
+  vertical-align: middle;
   min-width: 1.5rem;
   font-size: var(--text-sm);
   font-weight: 600;
@@ -437,19 +436,21 @@ main > h1 {
   margin-block-end: 0.5rem;
 }
 
+/* concepto a la izquierda (absolute) y valor a la derecha (text-align) */
 .resumen__fila {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  position: relative;
   padding-block: 0.375rem;
   font-size: var(--text-sm);
 }
 
 .resumen__fila dt {
+  position: absolute;
+  inset-inline-start: 0;
   color: var(--text-muted);
 }
 
 .resumen__fila dd {
+  text-align: end;
   font-variant-numeric: tabular-nums;
 }
 
@@ -471,19 +472,22 @@ main > h1 {
   padding-block-end: env(safe-area-inset-bottom, 0);
 }
 
+/* Sin flex: la lista se comporta como una tabla de una fila y
+   table-layout: fixed reparte el ancho a partes iguales (25 % cada una) */
 .barra__lista {
-  display: flex;
+  display: table;
+  width: 100%;
+  table-layout: fixed;
 }
 
 .barra__lista > li {
-  flex: 1;
+  display: table-cell;
 }
 
 .barra__enlace {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 56px;
+  display: block;
+  padding-block: 1.125rem; /* 21 px de línea + 36 = 57 px de alto */
+  text-align: center;
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -500,35 +504,32 @@ h2 + .card {
   border-top: 3px solid var(--brand);
 }
 
-/* Badges: van en la capa components, así cualquier regla sin capa los
-   puede ajustar sin subir la especificidad */
-@layer components {
-  .badge {
-    /* inline-block + padding: la píldora no recorta las letras y el margin
-       vertical la separa del título y del autor */
-    display: inline-block;
-    margin-block: 0.25rem;
-    padding: 0.125rem 0.625rem;
-    font-size: var(--text-xs);
-    font-weight: 600;
-    color: var(--color-primary-900);
-    /* Sesión 7: degradado en vez de color plano (contraste > 4.5:1) */
-    background-image: linear-gradient(135deg, var(--color-primary-100), var(--color-primary-200));
-    border-radius: 9999px;
-  }
+/* Badges */
+.badge {
+  /* inline-block + padding: la píldora no recorta las letras y el margin
+     vertical la separa del título y del autor */
+  display: inline-block;
+  margin-block: 0.25rem;
+  padding: 0.125rem 0.625rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-primary-900);
+  /* Sesión 7: degradado en vez de color plano (contraste > 4.5:1) */
+  background-image: linear-gradient(135deg, var(--color-primary-100), var(--color-primary-200));
+  border-radius: 9999px;
+}
 
-  /* Si no tiene texto, no se muestra */
-  .badge:empty {
-    display: none;
-  }
+/* Si no tiene texto, no se muestra */
+.badge:empty {
+  display: none;
+}
 
-  /* Badge especial con el color en oklch() */
-  .badge--acento {
-    color: var(--text-main);
-    /* el degradado va encima del background-color, así que el acento
-       también tiene que ser un background-image */
-    background-image: linear-gradient(135deg, var(--color-accent-oklch), oklch(0.72 0.16 50));
-  }
+/* Badge especial con el color en oklch() */
+.badge--acento {
+  color: var(--text-main);
+  /* el degradado va encima del background-color, así que el acento
+     también tiene que ser un background-image */
+  background-image: linear-gradient(135deg, var(--color-accent-oklch), oklch(0.72 0.16 50));
 }
 
 /* Tarjetas que tienen un badge con texto */
@@ -739,9 +740,9 @@ main {
     background-color: var(--bg-backdrop);
   }
 
-  /* flex y no inline-flex: si no, el margin auto no lo empuja a la derecha */
+  /* block y no inline-block: si no, el margin auto no lo empuja a la derecha */
   & .drawer__cerrar {
-    display: flex;
+    display: block;
     margin-inline-start: auto;
   }
 
