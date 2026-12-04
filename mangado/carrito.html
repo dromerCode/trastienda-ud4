@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MangaDō: revisa los tomos de tu cesta y tramita el pedido.">
+  <title>Mi cesta · MangaDō</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="app">
+  <header class="cabecera cabecera--simple">
+    <a class="boton-icono" href="index.html" aria-label="Volver al inicio">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <h1 class="cabecera__titulo">Mi cesta <span class="cabecera__cuenta">2 artículos</span></h1>
+  </header>
+
+  <main>
+    <section class="seccion" aria-labelledby="articulos">
+      <h2 id="articulos">Tus tomos</h2>
+
+      <ul class="cesta">
+        <li>
+          <article class="linea">
+            <img class="linea__portada card-cover" src="img/portada-berserk.svg" alt="" width="64" height="96">
+            <div class="linea__datos">
+              <h3 class="linea__titulo"><a href="detalle.html">Berserk Maximum 1</a></h3>
+              <p class="linea__meta">Kentaro Miura</p>
+              <p class="linea__precio">18,95 €</p>
+
+              <div class="cantidad">
+                <button class="cantidad__boton" type="button" aria-label="Quitar un ejemplar de Berserk Maximum 1">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+                </button>
+                <span class="cantidad__valor">1</span>
+                <button class="cantidad__boton" type="button" aria-label="Añadir un ejemplar de Berserk Maximum 1">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li>
+          <article class="linea">
+            <img class="linea__portada card-cover" src="img/portada-dandadan.svg" alt="" width="64" height="96">
+            <div class="linea__datos">
+              <h3 class="linea__titulo"><a href="detalle.html">Dandadan 14</a></h3>
+              <p class="linea__meta">Yukinobu Tatsu</p>
+              <p class="linea__precio">17,00 €</p>
+
+              <div class="cantidad">
+                <button class="cantidad__boton" type="button" aria-label="Quitar un ejemplar de Dandadan 14">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+                </button>
+                <span class="cantidad__valor">2</span>
+                <button class="cantidad__boton" type="button" aria-label="Añadir un ejemplar de Dandadan 14">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section class="seccion resumen" aria-labelledby="resumen">
+      <h2 id="resumen">Resumen</h2>
+
+      <dl>
+        <div class="resumen__fila">
+          <dt>Subtotal</dt>
+          <dd>35,95 €</dd>
+        </div>
+        <div class="resumen__fila">
+          <dt>Envío</dt>
+          <dd>Gratis</dd>
+        </div>
+        <div class="resumen__fila resumen__fila--total">
+          <dt>Total</dt>
+          <dd>35,95 €</dd>
+        </div>
+      </dl>
+
+      <button class="btn-primary" type="button">Tramitar pedido</button>
+    </section>
+  </main>
+
+  <nav aria-label="Secciones de la app">
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="explorar.html">Explorar</a></li>
+      <li><a href="carrito.html" aria-current="page">Cesta</a></li>
+      <li><a href="perfil.html">Perfil</a></li>
+    </ul>
+  </nav>
+  </div>
+</body>
+</html>

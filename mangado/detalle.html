@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Berserk Maximum 1, de Kentaro Miura: sinopsis, precio y ficha técnica en MangaDō.">
+  <title>Berserk Maximum 1 · MangaDō</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="app">
+  <!-- 04_Detalle_Libro: solo volver atrás, sin barra inferior (Figma) -->
+  <header class="cabecera cabecera--simple">
+    <a class="boton-icono" href="index.html" aria-label="Volver al inicio">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <p class="cabecera__titulo">Detalle</p>
+  </header>
+
+  <main class="book-detail">
+    <!-- Portada con el badge encima: el div es la referencia del absolute -->
+    <div class="book-cover-wrap">
+      <img class="card-cover" src="img/portada-berserk.svg" alt="Portada de Berserk Maximum 1" width="200" height="300">
+      <span class="badge badge--featured">Top ventas</span>
+    </div>
+
+    <h1>Berserk Maximum 1</h1>
+    <p class="book-author">Kentaro Miura</p>
+    <ul class="book-meta">
+      <li>Seinen</li>
+      <li>Fantasía oscura</li>
+      <li>Edición integral</li>
+    </ul>
+
+    <p class="book-price">18,95 €</p>
+
+    <!-- un botón solo abre un dialog de su propia página: el modal está abajo -->
+    <button class="btn-primary" type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+
+    <section class="book-synopsis" aria-labelledby="sinopsis">
+      <h2 id="sinopsis">Sinopsis</h2>
+      <p>Guts, un mercenario solitario con una espada casi tan grande como él, recorre un mundo medieval lleno de guerra y de criaturas que se alimentan del miedo de los hombres. Lleva una marca en el cuello que cada noche atrae a los demonios hasta él.</p>
+      <p>Este primer tomo integral reúne el arranque de la historia y presenta al Espadachín Negro antes de viajar a su pasado con la Banda del Halcón.</p>
+    </section>
+
+    <section aria-labelledby="ficha">
+      <h2 id="ficha">Ficha técnica</h2>
+      <ul class="book-specs">
+        <li>ISBN: 978-84-0000-002-3</li>
+        <li>Páginas: 640</li>
+        <li>Editorial: Panini Manga</li>
+        <li>Encuadernación: rústica con sobrecubierta</li>
+      </ul>
+    </section>
+  </main>
+  </div>
+
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+    <p>El tomo se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+    <a class="modal__boton modal__boton--primario" href="carrito.html">Ir a la cesta</a>
+    <form method="dialog">
+      <button class="modal__boton" type="submit">Seguir comprando</button>
+    </form>
+  </dialog>
+</body>
+</html>

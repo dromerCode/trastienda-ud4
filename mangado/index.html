@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="MangaDō: tienda de manga. Novedades y recomendados.">
   <title>MangaDō · Tienda de manga</title>
-  <!-- Inter desde Google Fonts: preconnect + display=swap -->
+  <!-- Inter (texto) y Zen Kaku Gothic New (títulos): preconnect + display=swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
@@ -20,10 +20,11 @@
     </a>
 
     <div class="cabecera__acciones">
-      <button class="boton-icono" type="button" aria-label="Buscar">
+      <button class="boton-icono" type="button" aria-label="Buscar mangas">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
       </button>
-      <button class="boton-icono" type="button" aria-label="Abrir menú">
+      <!-- popovertarget: abre el menú lateral sin JS -->
+      <button class="boton-icono" type="button" popovertarget="menu-drawer" aria-label="Abrir menú">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
@@ -39,7 +40,7 @@
       <ul class="carrusel">
         <li>
           <article class="novedad">
-            <img src="img/portada-dandadan.svg" alt="" width="140" height="196">
+            <img class="card-cover" src="img/portada-dandadan.svg" alt="" width="140" height="210">
             <span class="badge badge--nuevo">Nuevo</span>
             <h3 class="novedad__titulo"><a href="detalle.html">Dandadan 14</a></h3>
             <p class="novedad__autor">Yukinobu Tatsu</p>
@@ -48,7 +49,7 @@
         </li>
         <li>
           <article class="novedad">
-            <img src="img/portada-chainsaw-man.svg" alt="" width="140" height="196">
+            <img class="card-cover" src="img/portada-chainsaw-man.svg" alt="" width="140" height="210">
             <span class="badge"></span>
             <h3 class="novedad__titulo"><a href="detalle.html">Chainsaw Man 18</a></h3>
             <p class="novedad__autor">Tatsuki Fujimoto</p>
@@ -57,7 +58,7 @@
         </li>
         <li>
           <article class="novedad">
-            <img src="img/portada-frieren.svg" alt="" width="140" height="196">
+            <img class="card-cover" src="img/portada-frieren.svg" alt="" width="140" height="210">
             <span class="badge"></span>
             <h3 class="novedad__titulo"><a href="detalle.html">Frieren 13</a></h3>
             <p class="novedad__autor">Kanehito Yamada</p>
@@ -71,7 +72,8 @@
       <h2 id="recomendados">Recomendados para ti</h2>
 
       <article class="card">
-        <img class="card__portada" src="img/portada-berserk.svg" alt="" width="72" height="100">
+        <img class="card__portada card-cover" src="img/portada-berserk.svg" alt="" width="72" height="108">
+        <span class="badge badge--featured">Top</span>
         <div class="card__datos">
           <h3 class="card__titulo"><a href="detalle.html">Berserk Maximum 1</a></h3>
           <p class="card__autor">Kentaro Miura</p>
@@ -80,11 +82,12 @@
         <button class="card__favorito" type="button" aria-label="Añadir Berserk Maximum 1 a favoritos">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
         </button>
-        <button class="card__boton" type="button">Añadir</button>
+        <button class="card__boton" type="button" commandfor="modal-cesta" command="show-modal">Añadir</button>
       </article>
 
       <article class="card">
-        <img class="card__portada" src="img/portada-vagabond.svg" alt="" width="72" height="100">
+        <img class="card__portada card-cover" src="img/portada-vagabond.svg" alt="" width="72" height="108">
+        <span class="badge"></span>
         <div class="card__datos">
           <h3 class="card__titulo"><a href="detalle.html">Vagabond Integral 1</a></h3>
           <p class="card__autor">Takehiko Inoue</p>
@@ -93,7 +96,35 @@
         <button class="card__favorito" type="button" aria-label="Añadir Vagabond Integral 1 a favoritos">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
         </button>
-        <button class="card__boton" type="button">Añadir</button>
+        <button class="card__boton" type="button" commandfor="modal-cesta" command="show-modal">Añadir</button>
+      </article>
+
+      <article class="card">
+        <img class="card__portada card-cover" src="img/portada-vinland-saga.svg" alt="" width="72" height="108">
+        <span class="badge"></span>
+        <div class="card__datos">
+          <h3 class="card__titulo"><a href="detalle.html">Vinland Saga 1</a></h3>
+          <p class="card__autor">Makoto Yukimura</p>
+          <p class="card__precio">16,95 €</p>
+        </div>
+        <button class="card__favorito" type="button" aria-label="Añadir Vinland Saga 1 a favoritos">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+        </button>
+        <button class="card__boton" type="button" commandfor="modal-cesta" command="show-modal">Añadir</button>
+      </article>
+
+      <article class="card">
+        <img class="card__portada card-cover" src="img/portada-monster.svg" alt="" width="72" height="108">
+        <span class="badge badge--nuevo">Oferta</span>
+        <div class="card__datos">
+          <h3 class="card__titulo"><a href="detalle.html">Monster Kanzenban 1</a></h3>
+          <p class="card__autor">Naoki Urasawa</p>
+          <p class="card__precio">14,95 €</p>
+        </div>
+        <button class="card__favorito" type="button" aria-label="Añadir Monster Kanzenban 1 a favoritos">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+        </button>
+        <button class="card__boton" type="button" commandfor="modal-cesta" command="show-modal">Añadir</button>
       </article>
     </section>
   </main>
@@ -107,5 +138,30 @@
     </ul>
   </nav>
   </div>
+
+  <!-- Menú lateral (Overlay_Menu_Drawer): popover, sin JS -->
+  <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
+    <button class="boton-icono drawer__cerrar" type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <p class="drawer__marca">MangaDō</p>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="explorar.html">Explorar</a></li>
+      <li><a href="carrito.html">Cesta</a></li>
+      <li><a href="perfil.html">Perfil</a></li>
+    </ul>
+  </aside>
+
+  <!-- Modal de confirmación: lo abren los botones «Añadir» con commandfor +
+       command="show-modal"; el form method="dialog" lo cierra -->
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+    <p>El tomo se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+    <a class="modal__boton modal__boton--primario" href="carrito.html">Ir a la cesta</a>
+    <form method="dialog">
+      <button class="modal__boton" type="submit">Seguir comprando</button>
+    </form>
+  </dialog>
 </body>
 </html>
